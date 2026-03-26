@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: schedulist
+      POSTGRES_PASSWORD: schedulist
+      POSTGRES_DB: schedulist
+    ports:
+      - "5432:5432"
+    volumes:
+      - schedulist_db:/var/lib/postgresql/data
+
+volumes:
+  schedulist_db:
