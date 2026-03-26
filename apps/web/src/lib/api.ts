@@ -4,9 +4,9 @@ import type {
   CreateShiftTypeRequest,
   CreateWorkspaceRequest,
   SaveScheduleDemandRequest,
-} from '@schedulist/shared'
+} from '../shared/dtos'
 
-const apiBaseUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? ''
 
 export type ApiClient = {
   get<T>(path: string, workspaceId?: string): Promise<T>
@@ -67,44 +67,44 @@ export type CreateScheduleResponse = {
 }
 
 export function createWorkspace(body: CreateWorkspaceRequest) {
-  return api.post<CreateWorkspaceResponse>('/workspaces', body)
+  return api.post<CreateWorkspaceResponse>('/api/workspaces', body)
 }
 
 export function listRoles(workspaceId: string) {
-  return api.get<Array<{ id: string; name: string }>>('/roles', workspaceId)
+  return api.get<Array<{ id: string; name: string }>>('/api/roles', workspaceId)
 }
 
 export function createRole(workspaceId: string, body: CreateRoleRequest) {
-  return api.post<CreateRoleResponse>('/roles', body, workspaceId)
+  return api.post<CreateRoleResponse>('/api/roles', body, workspaceId)
 }
 
 export function listShiftTypes(workspaceId: string) {
-  return api.get<Array<{ id: string; name: string; startTime: string; endTime: string }>>('/shift-types', workspaceId)
+  return api.get<Array<{ id: string; name: string; startTime: string; endTime: string }>>('/api/shift-types', workspaceId)
 }
 
 export function createShiftType(workspaceId: string, body: CreateShiftTypeRequest) {
-  return api.post<CreateShiftTypeResponse>('/shift-types', body, workspaceId)
+  return api.post<CreateShiftTypeResponse>('/api/shift-types', body, workspaceId)
 }
 
 export function listPlanningPeriods(workspaceId: string) {
-  return api.get<Array<CreatePlanningPeriodResponse>>('/planning-periods', workspaceId)
+  return api.get<Array<CreatePlanningPeriodResponse>>('/api/planning-periods', workspaceId)
 }
 
 export function createPlanningPeriod(workspaceId: string, body: CreatePlanningPeriodRequest) {
-  return api.post<CreatePlanningPeriodResponse>('/planning-periods', body, workspaceId)
+  return api.post<CreatePlanningPeriodResponse>('/api/planning-periods', body, workspaceId)
 }
 
 export function createDraftSchedule(workspaceId: string, body: { name: string; planningPeriodId: string }) {
-  return api.post<CreateScheduleResponse>('/schedules', body, workspaceId)
+  return api.post<CreateScheduleResponse>('/api/schedules', body, workspaceId)
 }
 
 export function saveScheduleDemand(workspaceId: string, body: SaveScheduleDemandRequest) {
-  return api.post<{ ok: true }>('/schedules/demand', body, workspaceId)
+  return api.post<{ ok: true }>('/api/schedules/demand', body, workspaceId)
 }
 
 export function loadScheduleDemand(workspaceId: string, scheduleId: string) {
   return api.get<{ scheduleId: string; cells: Array<{ date: string; shiftTypeId: string; requirements: Array<{ roleId: string; count: number }> }> }>(
-    `/schedules/${scheduleId}/demand`,
+    `/api/schedules/${scheduleId}/demand`,
     workspaceId,
   )
 }

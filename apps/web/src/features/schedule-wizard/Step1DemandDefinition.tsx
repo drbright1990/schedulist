@@ -40,8 +40,8 @@ export function Step1DemandDefinition() {
     enabled: !!workspaceId,
   })
 
-  const roles = (rolesQuery.data ?? []) as Role[]
-  const shiftTypes = (shiftTypesQuery.data ?? []) as ShiftType[]
+  const roles = useMemo(() => (rolesQuery.data ?? []) as Role[], [rolesQuery.data])
+  const shiftTypes = useMemo(() => (shiftTypesQuery.data ?? []) as ShiftType[], [shiftTypesQuery.data])
 
   const roleById = useMemo(() => new Map(roles.map((r) => [r.id, r])), [roles])
   const dates = useMemo(

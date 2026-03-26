@@ -1,6 +1,11 @@
 export function parseIsoDate(value: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
-  const [y, m, d] = value.split('-').map((x) => Number(x))
+  const parts = value.split('-')
+  if (parts.length !== 3) return null
+  const y = Number(parts[0])
+  const m = Number(parts[1])
+  const d = Number(parts[2])
+  if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return null
   const dt = new Date(Date.UTC(y, m - 1, d))
   if (Number.isNaN(dt.getTime())) return null
   return dt
@@ -38,4 +43,3 @@ export function formatShortDate(iso: string): string {
   if (!d) return iso
   return d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: '2-digit', timeZone: 'UTC' })
 }
-

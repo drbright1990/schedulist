@@ -1,5 +1,4 @@
 {
   "installCommand": "npm install",
-  "buildCommand": "npm run build -w packages/shared && npm run build -w packages/scheduler-core && npm run build -w apps/web",
-  "outputDirectory": "apps/web/dist"
+  "buildCommand": "npm run build"
 }
